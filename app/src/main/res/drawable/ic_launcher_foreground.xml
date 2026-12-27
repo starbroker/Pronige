@@ -1,0 +1,25 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- white shield -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M54,29 L75,36.5 C75,55 70.5,69.5 54,79 C37.5,69.5 33,55 33,36.5 Z"/>
+    <!-- eye ring -->
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M54,44 a10,10 0 1,0 0.02,0 Z"/>
+    <!-- pupil -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M54,50.5 a3.6,3.6 0 1,0 0.02,0 Z"/>
+    <!-- liquid glass highlight -->
+    <path
+        android:strokeColor="#59FFFFFF"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M41,44.5 C43,37.5 48,33.5 54.5,32.5"/>
+</vector>
