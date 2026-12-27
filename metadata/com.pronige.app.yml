@@ -1,0 +1,53 @@
+Categories:
+  - App Manager
+  - Security
+License: MIT
+AuthorName: himank.J
+AuthorWebSite: https://github.com/starbroker
+WebSite: https://github.com/starbroker/pronige
+SourceCode: https://github.com/starbroker/pronige
+IssueTracker: https://github.com/starbroker/pronige/issues
+Changelog: https://github.com/starbroker/pronige/blob/HEAD/CHANGELOG.md
+
+Name: pronige
+Summary: Gate app permissions when apps close, restore them on open
+Description: |-
+  pronige is a liquid-glass privacy gate for Android. Apps keep their
+  permissions only while they are running or sit in your recents window. The
+  moment an app is closed, pronige revokes its dangerous permissions (camera,
+  microphone, location, contacts, storage, ...); when you open the app again,
+  exactly the permissions it had are restored automatically.
+
+  <p>Features:</p>
+  <ul>
+  <li>Two gate engines: instant root mode (pm grant/revoke) or an
+  accessibility-driven mode that works without root</li>
+  <li>Permission snapshots — restore exactly what was gated, nothing more</li>
+  <li>Excluded apps — keep a guarded app's permissions alive in the background
+  (messaging, alarms, wearable companions), healing anything gated before the
+  exclusion</li>
+  <li>OS-safety layer — the default home app, dialer, SMS app, active keyboard
+  and core system components can never be gated</li>
+  <li>Device-local activity log with one-tap clear</li>
+  <li>Black and white liquid-glass UI</li>
+  <li>Fully offline: the app has no INTERNET permission, no analytics, no
+  tracking</li>
+  </ul>
+
+  <p>Requires Usage access (to detect running and recent apps) and the
+  accessibility service (to flip permission switches), or root.</p>
+
+RepoType: git
+Repo: https://github.com/starbroker/pronige.git
+
+Builds:
+  - versionName: 1.0.0
+    versionCode: 1
+    commit: v1.0.0
+    gradle:
+      - yes
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: 1.0.0
+CurrentVersionCode: 1
