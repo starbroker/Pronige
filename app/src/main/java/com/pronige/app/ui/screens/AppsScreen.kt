@@ -288,8 +288,9 @@ private fun AppDetailSheet(
     inRecents: Boolean,
     onDismiss: () -> Unit
 ) {
-    val guarded by vm.guarded.collectAsState()
+    val guardedSet by vm.guarded.collectAsState()
     val excluded by vm.excluded.collectAsState()
+    val guarded = guardedSet.contains(app.packageName)
     val snapshot = remember(app.packageName, guarded, excluded) { vm.snapshot(app.packageName) }
 
     ModalBottomSheet(
