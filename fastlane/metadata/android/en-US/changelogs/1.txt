@@ -1,0 +1,10 @@
+Initial release.
+
+- Liquid-glass permission gate: revoke dangerous permissions when an app
+  is closed, restore them automatically on reopen
+- Root engine (instant) and accessibility engine (no root needed),
+  12 languages supported
+- Permission snapshots, app exclusions, OS-safety layer protecting
+  system-critical apps
+- Device-local activity log with one-tap clear
+- Fully offline, zero internet permission
