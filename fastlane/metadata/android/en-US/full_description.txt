@@ -1,0 +1,25 @@
+pronige is a liquid-glass privacy gate for Android.
+
+Apps keep their permissions only while they are running or sit in your
+recents window. The moment an app is closed, pronige revokes its dangerous
+permissions (camera, microphone, location, contacts, storage, ...). When
+you open the app again, exactly the permissions it had are restored
+automatically - nothing more, nothing less.
+
+FEATURES
+
+- Two gate engines: instant root mode (pm grant/revoke) or an
+  accessibility-driven mode that works without root
+- Permission snapshots: restore exactly what was gated, nothing more
+- Excluded apps: keep a guarded app's permissions alive in the background
+  (messaging, alarms, wearable companions)
+- OS-safety layer: the default home app, dialer, SMS app, active keyboard
+  and core system components can never be gated
+- Device-local activity log with one-tap clear
+- Black and white liquid-glass UI
+- Fully offline: no INTERNET permission, no analytics, no tracking
+
+REQUIRES
+
+Usage access (to detect running and recent apps) and the accessibility
+service (to flip permission switches), or root.

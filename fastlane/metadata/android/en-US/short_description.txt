@@ -1,0 +1,1 @@
+Gate app permissions when apps close, restore them on open
