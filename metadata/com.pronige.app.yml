@@ -43,7 +43,7 @@ Repo: https://github.com/starbroker/pronige.git
 Builds:
   - versionName: 1.0.0
     versionCode: 1
-    commit: 6bae5ab76358ea84bac2ac7ac8fa6ad38ad81606
+    commit: 0dd23cb77e7e0f5493e7487d2f0844e5186a5853
     gradle:
       - yes
 
