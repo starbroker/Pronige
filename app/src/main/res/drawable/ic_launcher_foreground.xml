@@ -1,93 +1,25 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- white glass frame -->
+    <!-- white shield -->
     <path
         android:fillColor="#FFFFFFFF"
         android:pathData="M54,29 L75,36.5 C75,55 70.5,69.5 54,79 C37.5,69.5 33,55 33,36.5 Z"/>
-    <!-- dark liquid-glass panel -->
-    <path android:pathData="M54,33.6 L70.8,39.6 C70.8,54.4 67.2,66 54,73.6 C40.8,66 37.2,54.4 37.2,39.6 Z">
-        <aapt:attr name="android:fillColor">
-            <gradient
-                android:type="radial"
-                android:centerX="54"
-                android:centerY="50.5"
-                android:gradientRadius="26">
-                <item android:offset="0.0" android:color="#FF31363F"/>
-                <item android:offset="0.55" android:color="#FF141821"/>
-                <item android:offset="1.0" android:color="#FF04060A"/>
-            </gradient>
-        </aapt:attr>
-    </path>
-    <!-- scan ripples -->
+    <!-- eye ring -->
     <path
-        android:strokeColor="#14FFFFFF"
-        android:strokeWidth="0.9"
-        android:fillColor="#00000000"
-        android:pathData="M37.8,50.5 a16.2,16.2 0 1,0 32.4,0 a16.2,16.2 0 1,0 -32.4,0"/>
-    <path
-        android:strokeColor="#26FFFFFF"
-        android:strokeWidth="1.1"
-        android:fillColor="#00000000"
-        android:pathData="M40.6,50.5 a13.4,13.4 0 1,0 26.8,0 a13.4,13.4 0 1,0 -26.8,0"/>
-    <!-- eye: metallic ring -->
-    <path
-        android:fillType="evenOdd"
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M43.8,50.5 a10.2,10.2 0 1,0 20.4,0 a10.2,10.2 0 1,0 -20.4,0 M46.4,50.5 a7.6,7.6 0 1,0 15.2,0 a7.6,7.6 0 1,0 -15.2,0"/>
-    <!-- iris -->
-    <path android:pathData="M46.4,50.5 a7.6,7.6 0 1,0 15.2,0 a7.6,7.6 0 1,0 -15.2,0">
-        <aapt:attr name="android:fillColor">
-            <gradient
-                android:type="radial"
-                android:centerX="51.8"
-                android:centerY="48.2"
-                android:gradientRadius="7.6">
-                <item android:offset="0.0" android:color="#FF3D434E"/>
-                <item android:offset="0.55" android:color="#FF171B23"/>
-                <item android:offset="1.0" android:color="#FF080A0F"/>
-            </gradient>
-        </aapt:attr>
-    </path>
+        android:fillColor="#FF000000"
+        android:pathData="M54,44 a10,10 0 1,0 0.02,0 Z"/>
     <!-- pupil -->
     <path
         android:fillColor="#FFFFFFFF"
-        android:pathData="M50.8,50.5 a3.2,3.2 0 1,0 6.4,0 a3.2,3.2 0 1,0 -6.4,0"/>
-    <!-- specular highlight on iris -->
+        android:pathData="M54,50.5 a3.6,3.6 0 1,0 0.02,0 Z"/>
+    <!-- liquid glass highlight -->
     <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M49.45,47.2 a1.15,1.15 0 1,0 2.3,0 a1.15,1.15 0 1,0 -2.3,0"/>
-    <!-- glass sheen arc + glint -->
-    <path
-        android:strokeColor="#4DFFFFFF"
-        android:strokeWidth="2.4"
+        android:strokeColor="#59FFFFFF"
+        android:strokeWidth="3"
         android:strokeLineCap="round"
         android:fillColor="#00000000"
-        android:pathData="M40.5,43.8 C43.2,37.2 48,34.4 53.9,34.9"/>
-    <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M53.6,34.1 a1,1 0 1,0 2,0 a1,1 0 1,0 -2,0"/>
-    <!-- liquid waves -->
-    <path
-        android:strokeColor="#8CFFFFFF"
-        android:strokeWidth="1.7"
-        android:strokeLineCap="round"
-        android:fillColor="#00000000"
-        android:pathData="M36,66.2 C36.33,66.37 37.33,67.03 38,67.23 C38.67,67.42 39.33,67.49 40,67.37 C40.67,67.25 41.33,66.83 42,66.5 C42.67,66.17 43.33,65.63 44,65.37 C44.67,65.11 45.33,64.92 46,64.96 C46.67,65 47.33,65.32 48,65.62 C48.67,65.92 49.33,66.48 50,66.78 C50.67,67.08 51.33,67.4 52,67.44 C52.67,67.48 53.33,67.29 54,67.03 C54.67,66.77 55.33,66.23 56,65.9 C56.67,65.57 57.33,65.15 58,65.03 C58.67,64.91 59.33,64.98 60,65.17 C60.67,65.37 61.33,65.86 62,66.2 C62.67,66.54 63.33,67.03 64,67.23 C64.67,67.42 65.33,67.49 66,67.37 C66.67,67.25 67.33,66.83 68,66.5 C68.67,66.17 69.33,65.63 70,65.37 C70.67,65.11 71.67,65.03 72,64.96"/>
-    <path
-        android:strokeColor="#47FFFFFF"
-        android:strokeWidth="1.3"
-        android:strokeLineCap="round"
-        android:fillColor="#00000000"
-        android:pathData="M36,70 C36.33,70.16 37.33,70.82 38,70.93 C38.67,71.04 39.33,70.91 40,70.68 C40.67,70.45 41.33,69.85 42,69.57 C42.67,69.29 43.33,68.98 44,69 C44.67,69.03 45.33,69.41 46,69.71 C46.67,70 47.33,70.59 48,70.78 C48.67,70.98 49.33,71.02 50,70.87 C50.67,70.71 51.33,70.16 52,69.85 C52.67,69.54 53.33,69.09 54,69.03 C54.67,68.96 55.33,69.18 56,69.44 C56.67,69.69 57.33,70.31 58,70.56 C58.67,70.82 59.33,71.04 60,70.97 C60.67,70.91 61.33,70.46 62,70.15 C62.67,69.84 63.33,69.29 64,69.13 C64.67,68.98 65.33,69.02 66,69.22 C66.67,69.41 67.33,70 68,70.29 C68.67,70.59 69.33,70.97 70,71 C70.67,71.02 71.67,70.53 72,70.43"/>
-    <!-- sparkles -->
-    <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M67.2,36.6 Q67.62,38.78 69.8,39.2 Q67.62,39.62 67.2,41.8 Q66.78,39.62 64.6,39.2 Q66.78,38.78 67.2,36.6 Z"/>
-    <path
-        android:fillColor="#B3FFFFFF"
-        android:pathData="M43,61.3 Q43.24,62.56 44.5,62.8 Q43.24,63.04 43,64.3 Q42.76,63.04 41.5,62.8 Q42.76,62.56 43,61.3 Z"/>
+        android:pathData="M41,44.5 C43,37.5 48,33.5 54.5,32.5"/>
 </vector>
