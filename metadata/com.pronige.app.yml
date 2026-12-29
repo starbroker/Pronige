@@ -10,7 +10,7 @@ IssueTracker: https://github.com/starbroker/Pronige/issues
 Changelog: https://github.com/starbroker/Pronige/blob/HEAD/CHANGELOG.md
 
 Name: pronige
-Summary: Gate app permissions when apps close, restore them on open
+AutoName: pronige
 Description: |-
   pronige is a liquid-glass privacy gate for Android. Apps keep their
   permissions only while they are running or sit in your recents window. The
@@ -46,6 +46,7 @@ Builds:
     commit: 4cb8392a38755b354645e70b8e63e24b69fde3a6
     gradle:
       - yes
+    output: app/build/outputs/apk/release/app-release-unsigned.apk
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
