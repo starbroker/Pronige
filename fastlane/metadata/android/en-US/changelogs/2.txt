@@ -1,0 +1,5 @@
+New brand icon.
+
+- Launcher icon updated to the new Pronige brand mark: a plain glossy
+  shield on black, matching the store listing icon and banner
+- No functional changes

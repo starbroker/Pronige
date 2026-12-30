@@ -1,25 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- white shield -->
-    <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M54,29 L75,36.5 C75,55 70.5,69.5 54,79 C37.5,69.5 33,55 33,36.5 Z"/>
-    <!-- eye ring -->
-    <path
-        android:fillColor="#FF000000"
-        android:pathData="M54,44 a10,10 0 1,0 0.02,0 Z"/>
-    <!-- pupil -->
-    <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M54,50.5 a3.6,3.6 0 1,0 0.02,0 Z"/>
-    <!-- liquid glass highlight -->
-    <path
-        android:strokeColor="#59FFFFFF"
-        android:strokeWidth="3"
-        android:strokeLineCap="round"
-        android:fillColor="#00000000"
-        android:pathData="M41,44.5 C43,37.5 48,33.5 54.5,32.5"/>
+    <!-- brand shield: plain, soft gloss gradient (v1.0.1) -->
+    <path android:pathData="M54,29 L75,36.5 C75,55 70.5,69.5 54,79 C37.5,69.5 33,55 33,36.5 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="33"
+                android:startY="29"
+                android:endX="75"
+                android:endY="79">
+                <item android:offset="0.0" android:color="#FFE9E9E9"/>
+                <item android:offset="0.45" android:color="#FFFFFFFF"/>
+                <item android:offset="1.0" android:color="#FFE3E3E3"/>
+            </gradient>
+        </aapt:attr>
+    </path>
 </vector>

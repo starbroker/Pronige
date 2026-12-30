@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1 - 2026-12-30
+
+- New brand icon: the launcher icon is now the new Pronige brand mark — a
+  plain glossy shield on black, matching the store listing icon and banner.
+- Fastlane brand assets (icon, feature graphic) added for store listings.
+- No functional changes.
+
 ## 1.0.0 - 2026-12-27
 
 - Initial release by himank.J.
