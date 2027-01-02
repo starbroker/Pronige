@@ -10,5 +10,6 @@
 # app state to JSON, and the data models must survive shrinking.
 -keep class com.pronige.app.service.SentinelService { *; }
 -keep class com.pronige.app.service.PermissionActor { *; }
+-keep class com.pronige.app.service.PronigeTileService { *; }
 -keep class com.pronige.app.data.** { *; }
 -keep class com.pronige.app.PronigeViewModel { *; }

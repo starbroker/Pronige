@@ -2,6 +2,7 @@
     <string name="app_name">pronige</string>
     <string name="channel_sentinel">Sentinel</string>
     <string name="notif_title">pronige sentinel</string>
+    <string name="tile_label">pronige sentinel</string>
     <string name="accessibility_label">pronige permission gate</string>
     <string name="accessibility_description">pronige uses the accessibility service only to flip permission switches inside Android Settings when a guarded app is closed, and to switch them back on when you reopen the app. It never reads screen content outside the Settings permission pages, and it has no internet permission, so nothing can ever leave your device.</string>
 </resources>
