@@ -218,6 +218,7 @@ fun SetupScreen(vm: PronigeViewModel) {
 
         item {
             GlassCard(corner = 22.dp, padding = 16.dp) {
+                val ctx = LocalContext.current
                 val version = remember {
                     runCatching {
                         ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName
