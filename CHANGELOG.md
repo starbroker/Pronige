@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.0.2 - 2027-01-02
+
+- Quick Settings tile: arm or disarm the Sentinel straight from the
+  notification shade — no need to open the app. Add it via the shade's
+  edit mode ("pronige sentinel").
+- Pause: tap **Pause 30 min** (Home tab or the Sentinel notification) to
+  suspend gating for half an hour — restores and heals keep working while
+  paused, so nothing is ever stranded. Resume early with one tap.
+- Gate now: force-gate a guarded app immediately from its detail sheet,
+  skipping the recents window and the two-sighting confirmation. The
+  override lifts itself the moment you actually open the app (or
+  unguard/exclude it).
+- The Sentinel notification now opens the app when tapped, shows the pause
+  countdown, and carries the Pause/Resume action.
+- Setup → About now shows the real installed version (it was stuck at
+  "1.0.0").
+
 ## 1.0.1 - 2026-12-30
 
 - New brand icon: the launcher icon is now the new Pronige brand mark — a
