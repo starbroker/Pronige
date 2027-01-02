@@ -20,8 +20,12 @@ import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -44,6 +48,18 @@ fun HomeScreen(vm: PronigeViewModel, onGoToSetup: () -> Unit) {
     val recent by vm.recent.collectAsState()
     val events by vm.events.collectAsState()
     val setup by vm.setup.collectAsState()
+    val pausedUntil by vm.pausedUntil.collectAsState()
+    // Refresh "resumes in N min" even while nothing else changes (StateFlow
+    // dedupes equal values, so the tick alone may not recompose this screen).
+    var nowMs by remember { mutableStateOf(System.currentTimeMillis()) }
+    LaunchedEffect(Unit) {
+        while (true) {
+            kotlinx.coroutines.delay(15_000)
+            nowMs = System.currentTimeMillis()
+        }
+    }
+    val pausedMs = pausedUntil - nowMs
+    val paused = armed && pausedMs > 0
 
     LazyColumn(
         contentPadding = PaddingValues(start = 20.dp, end = 20.dp, bottom = 130.dp),
@@ -94,6 +110,7 @@ fun HomeScreen(vm: PronigeViewModel, onGoToSetup: () -> Unit) {
                         Text(
                             when {
                                 !armed -> "Idle — gate is off"
+                                paused -> "Paused — gating resumes in ${pausedMs / 60_000L + 1} min (restores still work)"
                                 guarded.isEmpty() -> "Armed — guard some apps in the Apps tab"
                                 else -> "Armed — watching ${guarded.size} app(s), $gatedCount permission(s) gated"
                             },
@@ -103,6 +120,14 @@ fun HomeScreen(vm: PronigeViewModel, onGoToSetup: () -> Unit) {
                         )
                     }
                     GlassSwitch(checked = armed, onCheckedChange = { vm.setArmed(it) })
+                }
+                if (armed && (paused || guarded.isNotEmpty())) {
+                    Spacer(Modifier.height(12.dp))
+                    if (paused) {
+                        GlassButton("Resume now", filled = true, onClick = { vm.resume() })
+                    } else {
+                        GlassButton("Pause 30 min", onClick = { vm.pause30() })
+                    }
                 }
             }
         }

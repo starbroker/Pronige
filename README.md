@@ -16,6 +16,7 @@ by **himank.J** (MIT license)
 app running / in recents   →  permissions live (restore is instant via wake)
 app closed                 →  permissions gated
 app excluded               →  permissions live even in the background
+sentinel paused            →  nothing new gets gated (restores still work)
 ```
 
 ## How it works
@@ -45,7 +46,13 @@ app excluded               →  permissions live even in the background
    gated before the exclusion is healed back automatically on the next
    check — and the same heal runs when you remove a guard, so an app is
    never left stranded without its permissions.
-7. **OS-safety layer** — pronige can never brick your phone. The default
+7. **Pause & manual gate** — need the gate out of the way for half an hour?
+   **Pause 30 min** (Home tab or the Sentinel notification) suspends gating
+   while restores and heals keep working. And **Gate now** in an app's
+   detail sheet force-gates it immediately, skipping the recents window;
+   the override lifts itself the moment you open the app again. The Quick
+   Settings tile arms/disarms the whole Sentinel from the shade.
+8. **OS-safety layer** — pronige can never brick your phone. The default
    home app, dialer, SMS app, the active keyboard and core system
    components (SystemUI, Settings, the telephony stack) are not gateable:
    they carry a **SYSTEM** badge with the guard switch disabled. If a
@@ -77,6 +84,8 @@ found it logs the miss in the Activity feed instead of guessing.
    that should keep its permissions in the background? Leave it guarded and
    tap **EXCLUDE** (or flip the switch in its detail sheet).
 5. Flip the **Sentinel** switch on the home screen. Done.
+6. Optional: open the Quick Settings shade → edit tiles → drag in
+   **pronige sentinel** to arm/disarm without opening the app.
 
 ## Build the APK
 

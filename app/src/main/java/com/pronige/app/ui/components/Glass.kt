@@ -73,17 +73,20 @@ fun GlassButton(
     text: String,
     modifier: Modifier = Modifier,
     filled: Boolean = false,
+    enabled: Boolean = true,
     onClick: () -> Unit
 ) {
     val shape = RoundedCornerShape(18.dp)
     Box(
         modifier
+            .alpha(if (enabled) 1f else 0.4f)
             .clip(shape)
             .background(if (filled) Color(0xF2FFFFFF) else Color(0x14FFFFFF))
             .border(1.dp, if (filled) Color.White else Color(0x33FFFFFF), shape)
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
+                enabled = enabled,
                 onClick = onClick
             )
             .padding(horizontal = 18.dp, vertical = 12.dp)

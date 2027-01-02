@@ -1,0 +1,5 @@
+Quick Settings tile to arm/disarm the Sentinel from the shade, a
+30-minute pause mode (Home tab and notification action — restores keep
+working), and a manual "Gate now" override per app that skips the recents
+window. The notification now opens the app when tapped and Setup shows
+the real installed version.

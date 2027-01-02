@@ -59,6 +59,7 @@ import android.util.LruCache
 import com.pronige.app.PronigeViewModel
 import com.pronige.app.data.AppInfo
 import com.pronige.app.data.AppScanner
+import com.pronige.app.ui.components.GlassButton
 import com.pronige.app.ui.components.GlassCard
 import com.pronige.app.ui.components.GlassSwitch
 import com.pronige.app.ui.components.StatusDot
@@ -290,8 +291,13 @@ private fun AppDetailSheet(
 ) {
     val guardedSet by vm.guarded.collectAsState()
     val excluded by vm.excluded.collectAsState()
+    val gatedCount by vm.gatedCount.collectAsState()
     val guarded = guardedSet.contains(app.packageName)
-    val snapshot = remember(app.packageName, guarded, excluded) { vm.snapshot(app.packageName) }
+    // gatedCount as a key: a manual "Gate now" grows the snapshot, and the
+    // sheet must re-read it on the next tick instead of showing stale text.
+    val snapshot = remember(app.packageName, guarded, excluded, gatedCount) {
+        vm.snapshot(app.packageName)
+    }
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -373,6 +379,36 @@ private fun AppDetailSheet(
                             onCheckedChange = { vm.toggleExclude(app.packageName) }
                         )
                     }
+                }
+            }
+
+            if (guarded && !app.critical) {
+                Spacer(Modifier.height(10.dp))
+                GlassCard(corner = 22.dp, padding = 16.dp) {
+                    Text("Gate now", color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                    Text(
+                        when {
+                            excluded.contains(app.packageName) ->
+                                "Excluded apps keep their permissions — turn the exclusion off first."
+                            running ->
+                                "This app is open right now — its permissions stay live while you use it."
+                            app.granted.isEmpty() ->
+                                "No dangerous permissions are granted to this app right now."
+                            else ->
+                                "Revoke its granted permissions immediately — skip the recents window and the confirmation wait. They return the moment you open it."
+                        },
+                        color = Color(0x73FFFFFF),
+                        fontSize = 12.sp,
+                        modifier = Modifier.padding(top = 2.dp)
+                    )
+                    Spacer(Modifier.height(12.dp))
+                    GlassButton(
+                        "Gate now",
+                        filled = true,
+                        enabled = !excluded.contains(app.packageName) &&
+                            !running && app.granted.isNotEmpty(),
+                        onClick = { vm.gateNow(app.packageName) }
+                    )
                 }
             }
 

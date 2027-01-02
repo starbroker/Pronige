@@ -1,6 +1,7 @@
 package com.pronige.app
 
 import android.app.Application
+import android.content.Intent
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.pronige.app.access.PronigeAccessibilityService
@@ -65,6 +66,10 @@ class PronigeViewModel(app: Application) : AndroidViewModel(app) {
     private val _window = MutableStateFlow(15)
     val window = _window.asStateFlow()
 
+    /** Epoch-ms until which gating is paused (0 = not paused). */
+    private val _pausedUntil = MutableStateFlow(0L)
+    val pausedUntil = _pausedUntil.asStateFlow()
+
     init {
         _armed.value = store.armed
         // Android does not restart services after a full reboot, and pronige
@@ -103,6 +108,7 @@ class PronigeViewModel(app: Application) : AndroidViewModel(app) {
             _useRoot.value = store.useRoot
             _interval.value = store.intervalSeconds
             _window.value = store.recentWindowMinutes
+            _pausedUntil.value = store.pausedUntil
             // Only actively guarded (non-excluded) apps count as gated.
             _gatedCount.value = store.guardedApps()
                 .filterNot { store.isExcluded(it) }
@@ -155,7 +161,8 @@ class PronigeViewModel(app: Application) : AndroidViewModel(app) {
         if (!turningOn) {
             // Unguarding no longer wipes the snapshot in the store, so give
             // back what was gated right here (and let the Sentinel's heal
-            // sweep confirm it settled).
+            // sweep confirm it settled). A manual force-gate ends too.
+            store.setForced(pkg, false)
             val snap = store.snapshot(pkg)
             if (snap.isNotEmpty()) {
                 viewModelScope.launch {
@@ -171,6 +178,7 @@ class PronigeViewModel(app: Application) : AndroidViewModel(app) {
         val turningOn = !store.isExcluded(pkg)
         store.setExcluded(pkg, turningOn)
         _excluded.value = store.excludedApps()
+        if (turningOn) store.setForced(pkg, false) // exclusion always wins
         store.logEvent(
             if (turningOn) "$pkg excluded — permissions stay live in the background"
             else "$pkg re-included in gating"
@@ -194,6 +202,65 @@ class PronigeViewModel(app: Application) : AndroidViewModel(app) {
     /** Re-check guarded apps right now (e.g. right after granting access). */
     fun kick() {
         SentinelService.wake()
+    }
+
+    /** Suspend gating for 30 minutes — restores and heals keep working. */
+    fun pause30() {
+        val ctx = getApplication<Application>()
+        if (!store.armed) return
+        store.pausedUntil = System.currentTimeMillis() + 30 * 60_000L
+        _pausedUntil.value = store.pausedUntil
+        store.logEvent("Sentinel paused for 30 minutes — gating suspended, restores still work")
+        // Ask the running service to redraw its notification right away.
+        runCatching {
+            ctx.startService(
+                Intent(ctx, SentinelService::class.java).setAction(SentinelService.ACTION_SYNC)
+            )
+        }
+    }
+
+    /** End an active pause early. */
+    fun resume() {
+        val ctx = getApplication<Application>()
+        store.pausedUntil = 0L
+        _pausedUntil.value = 0L
+        store.logEvent("Sentinel resumed — gating active again")
+        runCatching {
+            ctx.startService(
+                Intent(ctx, SentinelService::class.java).setAction(SentinelService.ACTION_SYNC)
+            )
+        }
+        SentinelService.wake()
+    }
+
+    /**
+     * Force-gate one app right now: skip the recents grace window and the
+     * two-sighting confirmation. The override lifts itself the moment the
+     * app is actually opened (or unguarded / excluded), so it can never
+     * strand the app without its permissions.
+     */
+    fun gateNow(pkg: String) {
+        viewModelScope.launch(Dispatchers.Default) {
+            val ctx = getApplication<Application>()
+            val why = SystemSafety.reasonFor(ctx, pkg)
+            if (why != null) {
+                store.logEvent("Refused to gate $pkg — it is $why")
+                return@launch
+            }
+            if (store.isExcluded(pkg)) {
+                store.logEvent("Skip manual gate — $pkg is excluded")
+                return@launch
+            }
+            val granted = AppScanner.grantedPermissions(ctx, pkg)
+            if (granted.isEmpty()) {
+                store.logEvent("$pkg — nothing granted, nothing to gate")
+                return@launch
+            }
+            store.setForced(pkg, true)
+            store.saveSnapshot(pkg, (store.snapshot(pkg) + granted).distinct())
+            actor.revoke(pkg, granted)
+            store.logEvent("Manual gate — ${granted.size} permission(s) of $pkg revoked now")
+        }
     }
 
     fun setInterval(seconds: Int) {

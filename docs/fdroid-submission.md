@@ -5,6 +5,30 @@ F-Droid does **not** accept uploaded APKs. Instead, you give them the recipe
 and signs the APK. That guarantees users get a reproducible,
 binary-from-source build.
 
+## Status (2027-01-02)
+
+The first submission MR
+([fdroid/fdroiddata!64862](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/64862),
+2026-12-29) was **closed** by a maintainer (linsui):
+
+> Closing because:
+> - Merge Request template is not followed.
+> - This app doesn't meet the policy that it needs to be maintained for
+>   more than 6 months.
+
+What that means for the re-submission (earliest ~July 2027, after six
+months of visible maintenance):
+
+- Keep releasing tagged versions (`v1.0.2`, …) — a steady release history
+  is exactly the "maintained" evidence the policy asks for. The recipe in
+  `metadata/com.pronige.app.yml` is updated with every release, so
+  re-submitting is mostly a copy-paste.
+- Next time, **fill in fdroiddata's "New app" merge-request template**
+  (the form GitLab shows when you open an MR against fdroiddata). The
+  first MR used free-form text and that was explicitly flagged.
+- Re-submit against the then-latest tag: bump the `Builds:` entry and
+  `CurrentVersion` in the metadata first.
+
 ## 0. Prerequisites
 
 - The pronige source must be in a **public** git repository

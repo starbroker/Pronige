@@ -103,6 +103,29 @@ class GuardedAppStore(context: Context) {
         get() = prefs.getBoolean(KEY_ROOT, false)
         set(value) { prefs.edit().putBoolean(KEY_ROOT, value).apply() }
 
+    /** Epoch-ms timestamp until which gating is paused (0 = not paused). */
+    var pausedUntil: Long
+        get() = prefs.getLong(KEY_PAUSED_UNTIL, 0L)
+        set(value) { prefs.edit().putLong(KEY_PAUSED_UNTIL, value).apply() }
+
+    // ------------------------------------------------------------- force gate
+
+    /**
+     * Apps the user force-gated by hand ("Gate now"). The Sentinel never
+     * heals these via the recents window — only actually opening the app
+     * (or unguarding / excluding it) lifts the override.
+     */
+    fun forcedApps(): Set<String> =
+        prefs.getStringSet(KEY_FORCED, emptySet()) ?: emptySet()
+
+    fun isForced(pkg: String): Boolean = forcedApps().contains(pkg)
+
+    fun setForced(pkg: String, forced: Boolean) {
+        val set = forcedApps().toMutableSet()
+        if (forced) set.add(pkg) else set.remove(pkg)
+        prefs.edit().putStringSet(KEY_FORCED, set).apply()
+    }
+
     // ------------------------------------------------------------------ feed
 
     data class Event(val time: String, val message: String)
@@ -147,5 +170,7 @@ class GuardedAppStore(context: Context) {
         private const val KEY_WINDOW = "recent_window_minutes"
         private const val KEY_ROOT = "use_root"
         private const val KEY_EVENTS = "events"
+        private const val KEY_PAUSED_UNTIL = "paused_until"
+        private const val KEY_FORCED = "forced_set"
     }
 }
