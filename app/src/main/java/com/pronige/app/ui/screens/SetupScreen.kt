@@ -22,6 +22,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -217,7 +218,12 @@ fun SetupScreen(vm: PronigeViewModel) {
 
         item {
             GlassCard(corner = 22.dp, padding = 16.dp) {
-                Text("pronige 1.0.0", color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                val version = remember {
+                    runCatching {
+                        ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName
+                    }.getOrNull() ?: ""
+                }
+                Text("pronige $version", color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                 Spacer(Modifier.height(8.dp))
                 Text(
                     "Liquid glass privacy gate by himank.J.\n\n" +
